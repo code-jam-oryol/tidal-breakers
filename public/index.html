@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <meta name="theme-color" content="#061a2a" />
+    <title>Tidebreakers — Barrier Run</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='10' width='44' height='44' rx='8' fill='%23051f2d' stroke='%2351f2d3' stroke-width='4'/%3E%3Cpath d='M16 37c10-14 20-15 32-12-9 3-12 9-8 18-8-7-15-5-24-6Z' fill='%2351f2d3'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <canvas id="game" aria-label="Игровая арена"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark"><span>TB</span></div>
+        <div>
+          <div class="eyebrow">TROPICAL RESPONSE UNIT</div>
+          <h1>TIDEBREAKERS <span>Barrier Run</span></h1>
+        </div>
+      </div>
+      <div class="mission-hud" id="missionHud" hidden>
+        <div class="hud-stat">
+          <span>БАРЬЕР</span>
+          <strong id="barrierReadout">0 / 0</strong>
+        </div>
+        <div class="hud-stat chaos-stat">
+          <span id="chaosLabel">СПОКОЙНАЯ ВОДА</span>
+          <strong id="chaosTimer">00:30</strong>
+        </div>
+        <div class="hud-stat">
+          <span>ОПЕРАЦИЯ</span>
+          <strong id="matchTimer">03:00</strong>
+        </div>
+      </div>
+      <button class="icon-button" id="soundButton" aria-label="Переключить звук">♪</button>
+    </header>
+
+    <main>
+      <section class="lobby panel" id="lobbyPanel" aria-labelledby="lobbyTitle">
+        <div class="lobby-main">
+          <div class="section-tag"><i></i> ЛОКАЛЬНАЯ ЭКСПЕДИЦИЯ</div>
+          <h2 id="lobbyTitle">Соберите экипаж.<br /><em>Или идите в одиночку.</em></h2>
+          <p class="intro">
+            Телефоны становятся пультами дронов. Все устройства должны быть в одной Wi‑Fi сети.
+            Занимайте от одного до четырёх слотов — сложность и общий запас шаров настроятся автоматически.
+          </p>
+
+          <div class="slot-grid" id="slotGrid" aria-label="Слоты игроков"></div>
+
+          <div class="lobby-actions">
+            <button class="secondary-button" id="keyboardButton">
+              <span class="button-icon">⌨</span>
+              <span><b>Добавить клавиатуру</b><small>WASD или СТРЕЛКИ · ПРОБЕЛ</small></span>
+            </button>
+            <button class="primary-button" id="startButton" disabled>
+              <span>НАЧАТЬ ОПЕРАЦИЮ</span><b id="startCount">НУЖЕН 1 ИГРОК</b>
+            </button>
+          </div>
+
+          <div class="balance-strip" id="balanceStrip">
+            <div><span>ЭКИПАЖ</span><b id="crewScale">0 / 4</b></div>
+            <div><span>ПРОЧНОСТЬ БАРЬЕРА</span><b id="barrierScale">—</b></div>
+            <div><span>ШАРЫ В ЗАПАСЕ</span><b id="ammoScale">—</b></div>
+            <div><span>ХАОС</span><b>КАЖДЫЕ 30 СЕК</b></div>
+          </div>
+        </div>
+
+        <aside class="join-card">
+          <div class="join-heading">
+            <span class="live-dot"></span>
+            <b>СКАНИРОВАТЬ ДЛЯ ВХОДА</b>
+          </div>
+          <div class="qr-frame">
+            <img id="qrImage" alt="QR-код для подключения телефона" />
+            <div class="scan-corners" aria-hidden="true"></div>
+          </div>
+          <p id="joinUrl">Определяем адрес локальной сети…</p>
+          <div class="network-status"><span id="networkDot"></span><b id="networkText">ПОДКЛЮЧЕНИЕ К СЕРВЕРУ</b></div>
+          <ol>
+            <li>Подключитесь к той же Wi‑Fi сети</li>
+            <li>Наведите камеру телефона на код</li>
+            <li>Слот займётся автоматически</li>
+          </ol>
+        </aside>
+      </section>
+
+      <section class="game-ui" id="gameUi" hidden>
+        <div class="objective-card">
+          <span>ЦЕЛЬ ОПЕРАЦИИ</span>
+          <b id="objectiveTitle">Разбейте весь барьер</b>
+          <small id="objectiveCopy">Отражайте шары и уничтожайте ремонтников пушкой.</small>
+        </div>
+
+        <div class="boss-panel" id="bossPanel">
+          <div><span id="bossState">ЯДРО ЗАЩИЩЕНО</span><b id="bossHpText">BOSS · 100%</b></div>
+          <div class="boss-health"><i id="bossHealthFill"></i></div>
+          <small id="artifactState">Ремонтники готовятся восстановить барьер</small>
+        </div>
+
+        <div class="chaos-banner" id="chaosBanner" aria-live="polite">
+          <span>ФИЗИЧЕСКАЯ АНОМАЛИЯ</span>
+          <strong id="chaosBannerTitle">ЛУННЫЙ ПРИЛИВ</strong>
+          <small id="chaosBannerCopy">Шары тянет к центру острова</small>
+        </div>
+
+        <div class="player-cards" id="playerCards"></div>
+        <div class="keyboard-help" id="keyboardHelp" hidden>
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ПОЛЁТ</span>
+          <span><kbd>E</kbd> ЩИТ / ПУШКА</span>
+          <span><kbd>SPACE</kbd> ДЕЙСТВИЕ</span>
+        </div>
+      </section>
+
+      <section class="result panel" id="resultPanel" hidden>
+        <div class="result-emblem" id="resultEmblem">✦</div>
+        <div class="section-tag"><i></i> ОПЕРАЦИЯ ЗАВЕРШЕНА</div>
+        <h2 id="resultTitle">Барьер разрушен</h2>
+        <p id="resultCopy">Путь к сердцу острова открыт.</p>
+        <div class="result-stats" id="resultStats"></div>
+        <button class="primary-button" id="rematchButton"><span>ВЕРНУТЬСЯ В ЛОББИ</span><b>ЕЩЁ ОДИН ЗАХОД</b></button>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/game.js" defer></script>
+  </body>
+</html>

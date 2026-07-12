@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#031f2a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Tidal Breakers — контроллер</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23032b36' stroke='%2355ffd2' stroke-width='4'/%3E%3Cpath d='M12 37c10-19 19-22 34-22-7 7-6 15 1 21-9-4-15-1-20 5-5 6-11 5-15-4Z' fill='%2355ffd2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/controller.css">
+</head>
+<body>
+  <div class="ocean-glow ocean-glow--one" aria-hidden="true"></div>
+  <div class="ocean-glow ocean-glow--two" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <main class="controller-shell" id="app">
+    <header class="topbar">
+      <div class="brand" aria-label="Tidal Breakers">
+        <svg class="brand__mark" viewBox="0 0 44 44" aria-hidden="true">
+          <path d="M5 25c7-13 12-17 20-18-3 4-3 8-1 11 4 7 11 7 15 3-1 11-9 18-19 18C10 39 4 33 5 25Z"/>
+          <path class="brand__wave" d="M7 28c6-4 11-4 16 0s10 4 15 0"/>
+        </svg>
+        <div>
+          <span class="brand__eyebrow">ISLAND DEFENCE SYSTEM</span>
+          <strong>TIDAL BREAKERS</strong>
+        </div>
+      </div>
+
+      <div class="connection-pill" id="connectionPill" data-state="connecting">
+        <span class="connection-pill__dot"></span>
+        <span id="connectionText">СВЯЗЬ…</span>
+      </div>
+    </header>
+
+    <section class="identity-card" id="identityCard" aria-live="polite">
+      <div class="identity-card__scanner" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="identity-card__copy">
+        <span class="kicker" id="identityKicker">ПОДКЛЮЧЕНИЕ К АРЕНЕ</span>
+        <h1 id="identityTitle">Ищем свободный дрон</h1>
+        <p id="identityMessage">Оставьте эту страницу открытой. Слот назначится автоматически.</p>
+      </div>
+      <div class="player-emblem" id="playerEmblem" hidden>
+        <span id="playerLabel">P—</span>
+      </div>
+    </section>
+
+    <section class="lobby-card" id="lobbyCard" aria-label="Игроки в лобби">
+      <div class="section-label">
+        <span>ЭКИПАЖ</span>
+        <strong id="lobbyCount">0 / 4</strong>
+      </div>
+      <div class="crew-slots" id="crewSlots">
+        <div class="crew-slot" data-slot="1"><i></i><span>P1</span></div>
+        <div class="crew-slot" data-slot="2"><i></i><span>P2</span></div>
+        <div class="crew-slot" data-slot="3"><i></i><span>P3</span></div>
+        <div class="crew-slot" data-slot="4"><i></i><span>P4</span></div>
+      </div>
+      <p class="lobby-note" id="lobbyNote">Начать матч можно с 1–4 игроками на главном экране.</p>
+    </section>
+
+    <section class="control-deck" id="controlDeck" aria-label="Управление дроном">
+      <div class="telemetry">
+        <div>
+          <span>РЕЖИМ</span>
+          <strong id="phaseReadout">ОЖИДАНИЕ</strong>
+        </div>
+        <div class="telemetry__timer">
+          <span>ХАОС-ТАЙМЕР</span>
+          <strong id="chaosReadout">00:30</strong>
+        </div>
+      </div>
+
+      <div class="steering-block">
+        <div class="control-heading">
+          <span>ВЕДИТЕ ПАЛЬЦЕМ</span>
+          <span class="control-heading__keys">WASD · 360°</span>
+        </div>
+        <div class="steering-pad" id="steeringPad" role="application" aria-label="Двумерный джойстик свободного полёта" aria-valuetext="X 0.00, Y 0.00" tabindex="0">
+          <span class="steering-pad__grid"></span>
+          <span class="steering-pad__ring"></span>
+          <span class="steering-pad__center"></span>
+          <span class="steering-pad__knob" id="steeringKnob">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="m32 5 10 12h-7v12h12v-7l12 10-12 10v-7H35v12h7L32 59 22 47h7V35H17v7L5 32l12-10v7h12V17h-7L32 5Z"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="combat-row">
+        <button class="mode-button" id="modeButton" type="button" aria-label="Переключить щит и пушку">
+          <small>MODE · E</small>
+          <strong id="modeLabel">SHIELD</strong>
+          <span id="modeCopy">ОТРАЖАТЕЛЬ</span>
+        </button>
+        <button class="launch-button" id="launchButton" type="button" aria-label="Запустить шар">
+          <span class="launch-button__rings" aria-hidden="true"></span>
+          <span class="launch-button__icon" aria-hidden="true">◈</span>
+          <span class="launch-button__label" id="actionLabel">LAUNCH</span>
+          <small id="actionCopy">ЗАПУСТИТЬ ШАР</small>
+        </button>
+      </div>
+    </section>
+
+    <footer class="controller-footer">
+      <span>DRONE LINK</span>
+      <b id="linkCode">OFFLINE</b>
+      <span>SPACE = LAUNCH</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="assertive"></div>
+
+  <div class="blocking-panel" id="blockingPanel" hidden>
+    <div class="blocking-panel__icon">×</div>
+    <span class="kicker">СВЯЗЬ ОТКЛОНЕНА</span>
+    <h2 id="blockingTitle">Арена заполнена</h2>
+    <p id="blockingMessage">Все четыре слота уже заняты. Дождитесь освобождения места.</p>
+    <button id="retryButton" type="button">ПОВТОРИТЬ ПОДКЛЮЧЕНИЕ</button>
+  </div>
+
+  <script src="/controller.js" defer></script>
+</body>
+</html>

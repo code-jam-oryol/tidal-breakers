@@ -1,0 +1,19 @@
+{
+  "name": "tidal-breakers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LAN host and phone-controller server for Tidal Breakers",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/game.js && node --check public/controller.js",
+    "smoke": "node scripts/smoke.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.3"
+  }
+}
